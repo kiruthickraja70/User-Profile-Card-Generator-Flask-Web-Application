@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile Card Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="page-wrapper">
+    <header class="page-header">
+      <span class="badge">Profile Studio</span>
+      <h1>User Profile Card Generator</h1>
+      <p>Enter your details below to generate a clean, share-ready profile card.</p>
+    </header>
+
+    <section class="workspace" aria-label="Profile Generator Workspace">
+      <!-- Input Form Panel -->
+      <div class="panel form-panel">
+        <h2 class="panel-title">Profile Details</h2>
+
+        <div id="error-banner" class="alert alert-error hidden" role="alert" aria-live="assertive">
+          <span class="alert-icon" aria-hidden="true">!</span>
+          <span id="error-message"></span>
+        </div>
+
+        <form id="profile-form" novalidate>
+          <div class="form-group">
+            <label for="full-name">Full Name <span class="required">*</span></label>
+            <input
+              type="text"
+              id="full-name"
+              name="name"
+              placeholder="e.g., Kiruthickraja"
+              maxlength="100"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="short-bio">Short Bio <span class="required">*</span></label>
+            <textarea
+              id="short-bio"
+              name="bio"
+              rows="4"
+              placeholder="e.g., Full Stack Developer passionate about clean APIs and responsive UI."
+              maxlength="500"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="image-url">Profile Image URL <span class="required">*</span></label>
+            <input
+              type="url"
+              id="image-url"
+              name="image_url"
+              placeholder="https://example.com/profile.jpg"
+              maxlength="2048"
+              required
+            />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="generate-btn" class="btn btn-primary">
+              <span class="btn-text">Generate Profile Card</span>
+              <span id="loading-spinner" class="spinner hidden" aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Profile Card Display Panel -->
+      <div class="panel preview-panel" aria-live="polite">
+        <h2 class="panel-title">Card Preview</h2>
+
+        <!-- Loading State -->
+        <div id="loading-state" class="state-box hidden" role="status">
+          <div class="loader-ring" aria-hidden="true"></div>
+          <p class="state-title">Generating profile card...</p>
+          <p class="state-subtitle">Validating details with the server.</p>
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="state-box">
+          <div class="empty-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+            </svg>
+          </div>
+          <p class="state-title">No Profile Card Yet</p>
+          <p class="state-subtitle">Fill out the form and click <strong>Generate Profile Card</strong> to see your card here.</p>
+        </div>
+
+        <!-- Generated Profile Card -->
+        <article id="profile-card" class="profile-card hidden">
+          <div class="card-banner" aria-hidden="true"></div>
+          <div class="card-body">
+            <div class="avatar-wrapper">
+              <img
+                id="card-avatar"
+                src="{{ url_for('static', filename='default-avatar.svg') }}"
+                alt="User profile picture"
+                class="card-avatar"
+              />
+            </div>
+            <h3 id="card-name" class="card-name"></h3>
+            <p id="card-bio" class="card-bio"></p>
+            <div class="card-footer">
+              <span id="image-fallback-note" class="fallback-note hidden">Default avatar shown (image failed to load)</span>
+              <span class="verified-pill">Verified Profile</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.DEFAULT_AVATAR_URL = "{{ url_for('static', filename='default-avatar.svg') }}";
+  </script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
